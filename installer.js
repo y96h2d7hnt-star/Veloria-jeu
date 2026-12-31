@@ -50,5 +50,5 @@ $('#porte').onsubmit=async e=>{e.preventDefault();const b=$('#porte button');b.d
 async function voirListe(){let b;try{b=await net('liste.bin?neuf='+Date.now())}catch{if(!actif){dit('Connecte-toi à Internet pour télécharger le jeu.');bouton('Réessayer');$('#tel').onclick=()=>location.reload()}return}
   try{neuf=JSON.parse(new TextDecoder().decode(await ouvrir(clef,b)))}catch{localStorage.removeItem(CLEF);$('#porte').hidden=false;dit('Le code a changé. Entre le nouveau.');return}
   if(actif?.version===neuf.version&&actif.empreinte===neuf.empreinte)return;
-  const o=(await manque()).reduce((s,[,f])=>s+f[1],0);if(actif){dit(`${actif.version} installée. ${neuf.version} disponible.`);bouton(`Mettre à jour (${mo(o)})`)}else{dit('Le jeu se télécharge une fois, puis se joue sans connexion.');bouton(`Télécharger (${mo(o)})`)}
+  const o=(await manque()).reduce((s,[,f])=>s+f[1],0);if(actif){dit(actif.version===neuf.version?`Une correction de la ${actif.version} est disponible.`:`${actif.version} installée. ${neuf.version} disponible.`);bouton(`Mettre à jour (${mo(o)})`)}else{dit('Le jeu se télécharge une fois, puis se joue sans connexion.');bouton(`Télécharger (${mo(o)})`)}
 }
